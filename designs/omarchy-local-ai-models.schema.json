@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wayfinder's proposed Omarchy Local AI catalogue",
+  "description": "A schema-1 response for the authenticated caller. Recipe IDs must be unique across the response.",
+  "type": "object",
+  "required": ["schema", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1 },
+    "models": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["recipe", "kind", "unit"],
+        "additionalProperties": false,
+        "properties": {
+          "recipe": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$", "not": { "enum": ["auto", "prefer-local", "prefer-hosted", "prefer-cloud"] } },
+          "kind": { "const": "text" },
+          "unit": { "enum": ["active", "activating"] },
+          "name": { "type": "string", "minLength": 1 },
+          "ctx": { "type": "integer", "minimum": 1 },
+          "max_tokens": { "type": "integer", "minimum": 1 },
+          "input": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "contains": { "const": "text" },
+            "items": { "enum": ["text", "image"] }
+          },
+          "reasoning_efforts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["minimal", "low", "medium", "high", "xhigh", "max"] }
+          }
+        }
+      }
+    }
+  }
+}
