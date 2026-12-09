@@ -24,6 +24,10 @@ probe. It never downloads, pulls, selects, or activates a model silently. If a
 provider requirement is missing, the panel names the requirement and the next
 safe action.
 
+For a model managed by `omarchy models`, see the
+[Omarchy Local AI endpoint contract](designs/WF-DESIGN-0023-omarchy-local-ai.md).
+It includes a same-host destination example and the proposed gateway pairing API.
+
 Point Codex, Claude Code, OpenCode, Pi, or Aider at the same loopback policy with
 `wayfinder-router connect <client>`. See the
 [verified coding-agent quick starts](docs/coding-agent-quickstarts.md), or run
